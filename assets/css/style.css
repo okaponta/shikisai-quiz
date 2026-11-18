@@ -214,3 +214,7 @@ main { padding: 20px 0 24px; }
 .review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
 .review .seg label { display: flex; }
 .review .seg span { flex: 1; white-space: normal; font-size: 13px; line-height: 1.3; display: flex; align-items: center; justify-content: center; }
+.stem-hint { display: block; font-weight: 500; font-size: 16px; line-height: 1.75; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.stem-q { display: block; margin-top: 10px; font-size: 15px; }
+.wrong-stem .stem-hint { padding: 0; border: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.wrong-stem .stem-q { display: none; }

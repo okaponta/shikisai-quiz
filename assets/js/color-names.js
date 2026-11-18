@@ -108,7 +108,7 @@ function makeQuestion(c, opts) {
 
   return {
     item: c,
-    stem: `「${esc(c.hint)}」を表す色名と、その色は？`,
+    stem: `<span class="stem-hint">${esc(c.hint)}</span><span class="stem-q">この説明に当てはまる色名と、その色は？</span>`,
     a: { label: "色名", options: names.map((o) => ({ key: String(o.id), label: o.name })), answer: c.id },
     b: {
       label: "色",

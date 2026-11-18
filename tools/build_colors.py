@@ -11,6 +11,7 @@ import colour
 import numpy as np
 
 from colors_src import COLORS
+from hints import HINTS
 
 warnings.filterwarnings("ignore")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -62,7 +63,7 @@ def main() -> None:
                 "kind": kind,
                 "level": level,
                 "group": group,
-                "hint": hint,
+                "hint": HINTS[name],
                 "hex": hexv,
             }
         )
