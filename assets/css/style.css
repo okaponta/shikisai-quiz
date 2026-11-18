@@ -187,3 +187,30 @@ main { padding: 20px 0 24px; }
 .actionbar .btn { width: 100%; background: var(--ink); color: #fff; border-color: var(--ink); font-size: 16px; min-height: 52px; }
 .actionbar .btn:disabled { background: var(--line-2); border-color: var(--line-2); cursor: not-allowed; }
 
+
+/* ---- 出題モード・復習 ---- */
+.seg-col label { flex: 1 1 100%; }
+.seg-col span { text-align: left; padding: 10px 14px; display: flex; justify-content: space-between; }
+.seg em { font-style: normal; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.start-msg { min-height: 1.6em; font-size: 14px; color: #c62828; margin: 10px 0 0; }
+.review-link { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+
+.review .seg { margin-bottom: 12px; }
+.review-count { font-size: 14px; font-weight: 700; margin: 16px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+.legend { font-size: 12px; color: var(--ink-3); font-weight: 400; }
+.group-title { font-size: 13px; color: var(--ink-2); margin: 18px 0 8px; letter-spacing: .06em; }
+.review-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.review-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.review-list li:first-child { border-top: 0; }
+.review-swatch { flex: 0 0 52px; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.review-body { flex: 1; min-width: 0; }
+.review-name { margin: 0; font-weight: 700; font-size: 15px; }
+.review-name small { font-weight: 400; color: var(--ink-3); font-size: 12px; margin-left: 6px; }
+.review-meta { margin: 0; font-size: 12px; color: var(--ink-2); }
+.review-hist { display: flex; gap: 4px; }
+.hist { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); font-weight: 700; color: var(--ink-3); }
+.hist.ok { color: #c62828; }
+.hist.ng { color: var(--ink); background: var(--line); }
+.review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.review .seg label { display: flex; }
+.review .seg span { flex: 1; white-space: normal; font-size: 13px; line-height: 1.3; display: flex; align-items: center; justify-content: center; }

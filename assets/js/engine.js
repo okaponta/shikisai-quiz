@@ -52,11 +52,18 @@ export function runQuiz(mode) {
   function showStart() {
     hideBar();
     app.innerHTML = mode.startHtml();
+    mode.afterStart?.(app);
     app.querySelectorAll("[data-count]").forEach((b) =>
       b.addEventListener("click", () => {
         opts = mode.readOptions(app);
         lastCount = b.dataset.count === "all" ? Infinity : Number(b.dataset.count);
-        start(mode.pickItems(opts, lastCount));
+        const items = mode.pickItems(opts, lastCount);
+        const msg = app.querySelector(".start-msg");
+        if (!items.length) {
+          if (msg) msg.textContent = "この条件で出題できる問題がありません。";
+          return;
+        }
+        start(items);
       }),
     );
     window.scrollTo(0, 0);
@@ -126,6 +133,7 @@ export function runQuiz(mode) {
     const okA = selA === String(q.a.answer);
     const okB = selB === String(q.b.answer);
     results.push({ q, selA, selB, ok: okA && okB });
+    mode.onAnswer?.(q.item, okA && okB);
 
     const markAll = (cls, answer, sel) =>
       app.querySelectorAll(cls).forEach((b) => {
@@ -172,7 +180,8 @@ export function runQuiz(mode) {
         <div class="result-actions">
           ${wrong.length ? `<button type="button" class="btn primary" id="retry-wrong">間違えた問題だけもう一度(${wrong.length}問)</button>` : ""}
           <button type="button" class="btn ${wrong.length ? "" : "primary"}" id="retry-same">同じ条件でもう一度</button>
-          <a class="btn" href="../">トップへ</a>
+          ${mode.resultLinksHtml ?? ""}
+          <a class="btn" href="${mode.topHref ?? "../"}">トップへ</a>
         </div>
         ${
           wrong.length
@@ -193,7 +202,11 @@ export function runQuiz(mode) {
       </section>`;
     const rw = $("#retry-wrong", app);
     if (rw) rw.addEventListener("click", () => start(shuffle(wrong.map((r) => r.q.item))));
-    $("#retry-same", app).addEventListener("click", () => start(mode.pickItems(opts, lastCount)));
+    $("#retry-same", app).addEventListener("click", () => {
+      const items = mode.pickItems(opts, lastCount);
+      if (items.length) start(items);
+      else showStart();
+    });
     window.scrollTo(0, 0);
   }
 

@@ -1,5 +1,6 @@
 import { COLORS } from "../data/colors.js";
 import { runQuiz, shuffle, esc } from "./engine.js";
+import { record, isLastWrong, notTwiceCorrect } from "./history.js";
 
 // 同じ問題の選択肢に並べると正解が2つになりうる組(同じ色・同じ由来)
 const RELATED = [
@@ -129,6 +130,23 @@ const LEVELS = [
   ["3", "3級(64色)"],
   ["2", "2級(63色)"],
 ];
+const MODES = [
+  ["random", "ランダム", () => true],
+  ["lastWrong", "直近で不正解", (c) => isLastWrong(c.name)],
+  ["notTwice", "2連続正解していない", (c) => notTwiceCorrect(c.name)],
+];
+
+const filtered = (opts) => {
+  const f = MODES.find(([v]) => v === opts.mode)[2];
+  return poolFor(opts).filter(f);
+};
+
+function readOptions(root) {
+  return {
+    level: root.querySelector("input[name=level]:checked").value,
+    mode: root.querySelector("input[name=mode]:checked").value,
+  };
+}
 
 runQuiz({
   startHtml: () => `
@@ -139,13 +157,32 @@ runQuiz({
         <legend>出題範囲</legend>
         ${LEVELS.map(([v, l], i) => `<label><input type="radio" name="level" value="${v}" ${i === 0 ? "checked" : ""}><span>${l}</span></label>`).join("")}
       </fieldset>
+      <fieldset class="seg seg-col">
+        <legend>出題モード</legend>
+        ${MODES.map(([v, l], i) => `<label><input type="radio" name="mode" value="${v}" ${i === 0 ? "checked" : ""}><span>${l}<em data-mode-count="${v}"></em></span></label>`).join("")}
+      </fieldset>
       <p class="count-label">問題数を選んでスタート</p>
       <div class="counts">
         ${[5, 10, 20].map((n) => `<button type="button" class="btn count" data-count="${n}">${n}問</button>`).join("")}
         <button type="button" class="btn count" data-count="all">全部</button>
       </div>
+      <p class="start-msg" role="status"></p>
+      <a class="review-link" href="review/">復習ページで過去2回の正誤を見る →</a>
     </section>`,
-  readOptions: (root) => ({ level: root.querySelector("input[name=level]:checked").value }),
-  pickItems: (opts, count) => shuffle(poolFor(opts)).slice(0, count),
+  afterStart: (root) => {
+    const update = () => {
+      const opts = readOptions(root);
+      for (const [v] of MODES) {
+        root.querySelector(`[data-mode-count="${v}"]`).textContent = `${filtered({ ...opts, mode: v }).length}色`;
+      }
+      root.querySelector(".start-msg").textContent = "";
+    };
+    root.querySelectorAll("input").forEach((i) => i.addEventListener("change", update));
+    update();
+  },
+  readOptions,
+  pickItems: (opts, count) => shuffle(filtered(opts)).slice(0, count),
   makeQuestion,
+  onAnswer: (c, ok) => record(c.name, ok),
+  resultLinksHtml: `<a class="btn" href="review/">復習ページを見る</a>`,
 });
