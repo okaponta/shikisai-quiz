@@ -100,9 +100,9 @@ function sampleChips(img, cls = "chip") {
 }
 
 function makeQuestion(img) {
-  const others = IMAGES.filter((o) => o !== img);
-  const names = shuffle([img, ...shuffle(others).slice(0, 3)]);
-  const diags = shuffle([img, ...shuffle(others).slice(0, 3)]);
+  // 選択肢は10種すべて。名前は探しやすいよう固定順、図は毎回並べ替える
+  const names = IMAGES;
+  const diags = shuffle(IMAGES);
   const kw = img.keywords.map((k) => `「${esc(k)}」`).join("");
 
   return {
@@ -128,7 +128,7 @@ runQuiz({
   startHtml: () => `
     <section class="start">
       <h2 class="start-title">配色イメージドリル</h2>
-      <p class="lead">キーワードから、配色イメージ(名前)と配色傾向(色相とトーンの範囲の図)を両方選びます。両方合って正解です。</p>
+      <p class="lead">キーワードから、配色イメージ(名前)と配色傾向(色相とトーンの範囲の図)を両方選びます。選択肢は毎回10種すべてです。両方合って正解です。</p>
       <p class="count-label">問題数を選んでスタート</p>
       <div class="counts">
         <button type="button" class="btn count" data-count="5">5問</button>

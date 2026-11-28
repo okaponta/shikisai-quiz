@@ -218,3 +218,6 @@ main { padding: 20px 0 24px; }
 .stem-q { display: block; margin-top: 10px; font-size: 15px; }
 .wrong-stem .stem-hint { padding: 0; border: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .wrong-stem .stem-q { display: none; }
+/* 選択肢が多いとき(配色イメージの10択)は詰めて表示 */
+.choices-a:has(> :nth-child(5)) { gap: 6px; }
+.choices-a:has(> :nth-child(5)) .opt-a { min-height: 40px; padding: 6px 26px 6px 10px; font-size: 14px; }
