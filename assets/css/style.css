@@ -221,3 +221,17 @@ main { padding: 20px 0 24px; }
 /* 選択肢が多いとき(配色イメージの10択)は詰めて表示 */
 .choices-a:has(> :nth-child(5)) { gap: 6px; }
 .choices-a:has(> :nth-child(5)) .opt-a { min-height: 40px; padding: 6px 26px 6px 10px; font-size: 14px; }
+
+/* 配色イメージドリル: PCでは横に広げて、10択を1画面で見渡せるようにする */
+@media (min-width: 900px) {
+  .page-wide .wrap { max-width: 1160px; }
+  .page-wide .start { max-width: 640px; }
+  .page-wide .choices-a { grid-template-columns: repeat(5, 1fr); }
+  .page-wide .choices-b:has(.diagram) { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .page-wide .opt-b { padding: 6px 4px 4px; }
+  .page-wide .stem { margin-bottom: 12px; }
+  .page-wide .choice-block { margin-bottom: 12px; }
+  .page-wide .explain:not([hidden]) { display: grid; grid-template-columns: 1fr 360px; gap: 0 24px; align-items: start; }
+  .page-wide .explain > .ex-diagram { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
+  .page-wide main { padding-top: 14px; }
+}
