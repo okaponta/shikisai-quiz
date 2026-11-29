@@ -46,6 +46,7 @@ function render() {
                     <div class="review-body">
                       <p class="review-name">${esc(c.name)}${c.kana ? `<small>${esc(c.kana)}</small>` : ""}</p>
                       <p class="review-meta">${esc(c.sys)}・${esc(c.munsell)}・${c.level}級</p>
+                      <p class="review-hint">${esc(c.hint)}</p>
                     </div>
                     <div class="review-hist">${histCell(h1, "前回")}${histCell(h2, "前々回")}</div>
                   </li>`;

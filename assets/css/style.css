@@ -235,3 +235,6 @@ main { padding: 20px 0 24px; }
   .page-wide .explain > .ex-diagram { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
   .page-wide main { padding-top: 14px; }
 }
+.review-hint { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.review-list li { align-items: flex-start; }
+.review-hist { padding-top: 2px; }
