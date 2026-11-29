@@ -12,6 +12,7 @@ import numpy as np
 
 from colors_src import COLORS
 from hints import HINTS
+from pccs_names import PCCS
 
 warnings.filterwarnings("ignore")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -64,6 +65,7 @@ def main() -> None:
                 "level": level,
                 "group": group,
                 "hint": HINTS[name],
+                "pccs": PCCS.get(name, ""),
                 "hex": hexv,
             }
         )

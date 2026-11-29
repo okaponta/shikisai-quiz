@@ -95,6 +95,7 @@ function makeQuestion(c, opts) {
         <dl class="ex-meta">
           <dt>系統色名</dt><dd>${esc(c.sys)}</dd>
           <dt>マンセル値</dt><dd>${esc(c.munsell)}</dd>
+          ${c.pccs ? `<dt>PCCS</dt><dd>${esc(c.pccs)}</dd>` : ""}
           <dt>区分</dt><dd>${c.kind === "和" ? "和名" : "外来名"}・${c.level}級</dd>
         </dl>
       </div>
