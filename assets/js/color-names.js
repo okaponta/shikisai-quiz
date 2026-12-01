@@ -14,7 +14,8 @@ const RELATED = [
   ["ワインレッド", "ボルドー", "バーガンディー"],
 ];
 const GROUPS = ["赤", "黄赤", "黄", "黄緑", "緑", "青緑", "青", "青紫", "紫", "赤紫"];
-const MIN_DE = 12; // 色の4択で、これより近い色はダミーにしない
+const MIN_DE = 12; // 色の選択肢で、これより近い色はダミーにしない
+const N = 8; // 選択肢の数
 
 function related(c) {
   const set = new Set([c.name]);
@@ -47,31 +48,63 @@ function isNearGroup(a, b) {
   return Math.min(d, GROUPS.length - d) <= 1;
 }
 
+// ---- PCCSで似すぎる色(類似トーンで色相差2以内、無彩色は明度差1以内) ----
+const TONE_ADJ = {
+  p: ["lt", "ltg", "sf"], lt: ["p", "b", "sf"], b: ["lt", "v", "s"], v: ["b", "s", "dp"],
+  s: ["v", "b", "dp", "sf", "d"], dp: ["v", "s", "dk"], sf: ["p", "lt", "s", "ltg", "d"],
+  d: ["sf", "s", "g", "dk"], dk: ["d", "dp", "dkg"], ltg: ["p", "sf", "g"], g: ["ltg", "d", "dkg"], dkg: ["g", "dk"],
+};
+function parsePccs(s) {
+  if (s === "W") return { v: 9.5 };
+  if (s === "Bk") return { v: 1.5 };
+  if (s.startsWith("Gy-")) return { v: Number(s.slice(3)) };
+  const m = s.match(/^([a-z]+)\+?(\d+)$/);
+  return { tone: m[1], hue: Number(m[2]) };
+}
+const pccsCache = new Map();
+const pc = (c) => pccsCache.get(c.id) ?? (pccsCache.set(c.id, parsePccs(c.pccs)), pccsCache.get(c.id));
+function tooSimilar(a, b) {
+  const x = pc(a), y = pc(b);
+  if (x.v != null && y.v != null) return Math.abs(x.v - y.v) <= 1;
+  if (x.v != null || y.v != null) return false; // 有彩色と無彩色は色差(ΔE)で判定
+  const toneNear = x.tone === y.tone || TONE_ADJ[x.tone].includes(y.tone);
+  const d = Math.abs(x.hue - y.hue);
+  return toneNear && Math.min(d, 24 - d) <= 2;
+}
+const confusable = (a, b) => tooSimilar(a, b) || dE(a, b) < MIN_DE;
+
 function poolFor(opts) {
   return COLORS.filter((c) => opts.level === "all" || String(c.level) === opts.level);
 }
 
+// 選択肢は正解と同じ区分(和名なら和名、外来名なら外来名)だけで作る。出題範囲で足りなければ他の級から補う
+function sources(c, pool) {
+  const same = (src) => src.filter((o) => o.kind === c.kind);
+  return [same(pool), same(COLORS)];
+}
+
 function pickNames(c, pool) {
   const ng = related(c);
-  const cands = shuffle(pool.filter((o) => !ng.has(o.name)));
-  const near = cands.filter((o) => isNearGroup(c, o));
   const picked = [];
   const add = (o) => {
-    if (picked.length < 3 && !picked.includes(o) && ![...picked].some((p) => related(p).has(o.name))) picked.push(o);
+    if (picked.length < N - 1 && !ng.has(o.name) && !picked.includes(o) && !picked.some((p) => related(p).has(o.name))) picked.push(o);
   };
-  near.slice(0, 2).forEach(add);
-  cands.forEach(add);
+  for (const src of sources(c, pool)) {
+    const cands = shuffle(src);
+    cands.filter((o) => isNearGroup(c, o)).slice(0, 3).forEach(add);
+    cands.forEach(add);
+  }
   return picked;
 }
 
 function pickSwatches(c, pool) {
   const ng = related(c);
   const picked = [];
-  for (const src of [pool, COLORS]) {
+  for (const src of [...sources(c, pool), pool, COLORS]) {
     for (const o of shuffle(src)) {
-      if (picked.length >= 3) break;
+      if (picked.length >= N - 1) break;
       if (ng.has(o.name) || picked.includes(o)) continue;
-      if (dE(o, c) < MIN_DE || picked.some((p) => dE(p, o) < MIN_DE)) continue;
+      if (confusable(o, c) || picked.some((p) => confusable(p, o))) continue;
       picked.push(o);
     }
   }

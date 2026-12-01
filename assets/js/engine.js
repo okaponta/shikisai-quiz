@@ -2,8 +2,8 @@
 // {
 //   item,                       // 元データ(やり直し用)
 //   stem: html,                 // 問題文
-//   a: { label, options: [{key, label}], answer },          // 名前の4択
-//   b: { label, options: [{key, html, caption}], answer },  // 色/図の4択
+//   a: { label, options: [{key, label}], answer },          // 名前の選択肢
+//   b: { label, options: [{key, html, caption}], answer },  // 色/図の選択肢
 //   explain: html,              // 回答後に出す解説
 //   correctHtml: html,          // 結果画面の「正解」表示
 //   pickedHtml(selA, selB): html

@@ -238,3 +238,10 @@ main { padding: 20px 0 24px; }
 .review-hint { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .review-list li { align-items: flex-start; }
 .review-hist { padding-top: 2px; }
+
+/* 慣用色名ドリルの8択: PCでは色名4列・色8列で1画面に収める */
+@media (min-width: 720px) {
+  .choices-a:has(> :nth-child(5)):not(.page-wide *) { grid-template-columns: repeat(4, 1fr); }
+  .choices-b:has(> :nth-child(5)):not(:has(.diagram)) { grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .choices-b:has(> :nth-child(5)):not(:has(.diagram)) .opt-b { padding: 4px; }
+}
